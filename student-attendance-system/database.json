@@ -1,0 +1,27 @@
+{
+  "students": [],
+  "teachers": [
+    {
+      "username": "prof_sharma",
+      "name": "Prof. Rajesh Sharma",
+      "roleTitle": "Instructor",
+      "email": "",
+      "password": "5555"
+    }
+  ],
+  "subjects": [
+    ["SUB-101", "Mathematics & Logic", "A & B", 0, "Prof. Rajesh Sharma"],
+    ["SUB-102", "Data Structures", "A & B", 0, "Prof. Rajesh Sharma"],
+    ["SUB-103", "Object Oriented Programming", "A", 0, "Prof. Rajesh Sharma"],
+    ["SUB-104", "Operating Systems", "A & B", 0, "Prof. Rajesh Sharma"],
+    ["SUB-105", "Database Systems", "B", 0, "Prof. Rajesh Sharma"]
+  ],
+  "sessions": {
+    "SUB-101": [],
+    "SUB-102": [],
+    "SUB-103": [],
+    "SUB-104": [],
+    "SUB-105": []
+  },
+  "notifications": []
+}
