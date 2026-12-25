@@ -1,5 +1,125 @@
 {
-  "students": [],
+  "notifications": [
+    {
+      "id": "N1798211007476-0-lz51",
+      "studentId": "1001",
+      "studentName": "Jacob Bethell",
+      "type": "late",
+      "title": "Continuous Late Notice (92.0%)",
+      "message": "Hi Jacob Bethell, you have 2 late mark(s) recorded. Your overall attendance is 92.0%. Please arrive on time for upcoming classes.",
+      "sender": "Prof. Rajesh Sharma",
+      "date": "2026-12-25",
+      "time": "20:33",
+      "read": true
+    }
+  ],
+  "students": [
+    {
+      "id": "1001",
+      "name": "Jacob Bethell",
+      "group": "A",
+      "email": "",
+      "password": "1234"
+    },
+    {
+      "id": "1002",
+      "name": "Phil Salt",
+      "group": "A",
+      "email": "",
+      "password": "1234"
+    },
+    {
+      "id": "1003",
+      "name": "Josh Hazlewood",
+      "group": "A",
+      "email": "",
+      "password": "1234"
+    },
+    {
+      "id": "1004",
+      "name": "Liam Livingstone",
+      "group": "A",
+      "email": "",
+      "password": "1234"
+    },
+    {
+      "id": "1005",
+      "name": "Tim David",
+      "group": "A",
+      "email": "",
+      "password": "1234"
+    },
+    {
+      "id": "1006",
+      "name": "Romario Shepherd",
+      "group": "A",
+      "email": "",
+      "password": "1234"
+    },
+    {
+      "id": "1007",
+      "name": "Nuwan Thushara",
+      "group": "A",
+      "email": "",
+      "password": "1234"
+    },
+    {
+      "id": "1008",
+      "name": "Lungi Ngidi",
+      "group": "A",
+      "email": "",
+      "password": "1234"
+    },
+    {
+      "id": "1009",
+      "name": "Ryan Rickelton",
+      "group": "B",
+      "email": "",
+      "password": "1234"
+    },
+    {
+      "id": "1010",
+      "name": "Trent Boult",
+      "group": "B",
+      "email": "",
+      "password": "1234"
+    },
+    {
+      "id": "1011",
+      "name": "Will Jacks",
+      "group": "B",
+      "email": "",
+      "password": "1234"
+    },
+    {
+      "id": "1012",
+      "name": "Mitchell Santner",
+      "group": "B",
+      "email": "",
+      "password": "1234"
+    },
+    {
+      "id": "1013",
+      "name": "Allah Ghazanfar",
+      "group": "B",
+      "email": "",
+      "password": "1234"
+    },
+    {
+      "id": "1014",
+      "name": "Corbin Bosch",
+      "group": "B",
+      "email": "",
+      "password": "1234"
+    },
+    {
+      "id": "1015",
+      "name": "Sherfane Rutherford",
+      "group": "B",
+      "email": "",
+      "password": "1234"
+    }
+  ],
   "teachers": [
     {
       "username": "prof_sharma",
@@ -10,18 +130,1102 @@
     }
   ],
   "subjects": [
-    ["SUB-101", "Mathematics & Logic", "A & B", 0, "Prof. Rajesh Sharma"],
-    ["SUB-102", "Data Structures", "A & B", 0, "Prof. Rajesh Sharma"],
-    ["SUB-103", "Object Oriented Programming", "A", 0, "Prof. Rajesh Sharma"],
-    ["SUB-104", "Operating Systems", "A & B", 0, "Prof. Rajesh Sharma"],
-    ["SUB-105", "Database Systems", "B", 0, "Prof. Rajesh Sharma"]
+    [
+      "SUB-101",
+      "Mathematics & Logic",
+      "A & B",
+      10,
+      "Prof. Rajesh Sharma"
+    ],
+    [
+      "SUB-102",
+      "Data Structures",
+      "A & B",
+      10,
+      "Prof. Rajesh Sharma"
+    ],
+    [
+      "SUB-103",
+      "Object Oriented Programming",
+      "A",
+      10,
+      "Prof. Rajesh Sharma"
+    ],
+    [
+      "SUB-104",
+      "Operating Systems",
+      "A & B",
+      10,
+      "Prof. Rajesh Sharma"
+    ],
+    [
+      "SUB-105",
+      "Database Systems",
+      "B",
+      10,
+      "Prof. Rajesh Sharma"
+    ]
   ],
   "sessions": {
-    "SUB-101": [],
-    "SUB-102": [],
-    "SUB-103": [],
-    "SUB-104": [],
-    "SUB-105": []
-  },
-  "notifications": []
+    "SUB-101": [
+      {
+        "date": "2026-12-16",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "absent",
+          "1003": "present",
+          "1004": "present",
+          "1005": "present",
+          "1006": "present",
+          "1007": "absent",
+          "1008": "absent",
+          "1009": "present",
+          "1010": "present",
+          "1011": "present",
+          "1012": "present",
+          "1013": "absent",
+          "1014": "absent",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-17",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "present",
+          "1005": "present",
+          "1006": "present",
+          "1007": "absent",
+          "1008": "present",
+          "1009": "present",
+          "1010": "present",
+          "1011": "absent",
+          "1012": "present",
+          "1013": "present",
+          "1014": "present",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-18",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "present",
+          "1005": "absent",
+          "1006": "absent",
+          "1007": "absent",
+          "1008": "absent",
+          "1009": "present",
+          "1010": "present",
+          "1011": "present",
+          "1012": "absent",
+          "1013": "present",
+          "1014": "present",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-19",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "present",
+          "1005": "present",
+          "1006": "present",
+          "1007": "absent",
+          "1008": "present",
+          "1009": "present",
+          "1010": "present",
+          "1011": "present",
+          "1012": "present",
+          "1013": "present",
+          "1014": "present",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-20",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "present",
+          "1005": "present",
+          "1006": "present",
+          "1007": "absent",
+          "1008": "absent",
+          "1009": "present",
+          "1010": "present",
+          "1011": "present",
+          "1012": "present",
+          "1013": "absent",
+          "1014": "present",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-21",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "absent",
+          "1003": "present",
+          "1004": "absent",
+          "1005": "present",
+          "1006": "absent",
+          "1007": "absent",
+          "1008": "present",
+          "1009": "present",
+          "1010": "present",
+          "1011": "present",
+          "1012": "present",
+          "1013": "absent",
+          "1014": "absent",
+          "1015": "absent"
+        }
+      },
+      {
+        "date": "2026-12-22",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "absent",
+          "1005": "present",
+          "1006": "present",
+          "1007": "absent",
+          "1008": "absent",
+          "1009": "present",
+          "1010": "absent",
+          "1011": "absent",
+          "1012": "present",
+          "1013": "present",
+          "1014": "present",
+          "1015": "absent"
+        }
+      },
+      {
+        "date": "2026-12-23",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "absent",
+          "1004": "present",
+          "1005": "absent",
+          "1006": "present",
+          "1007": "absent",
+          "1008": "present",
+          "1009": "present",
+          "1010": "present",
+          "1011": "present",
+          "1012": "absent",
+          "1013": "present",
+          "1014": "present",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-24",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "present",
+          "1005": "present",
+          "1006": "absent",
+          "1007": "absent",
+          "1008": "absent",
+          "1009": "present",
+          "1010": "present",
+          "1011": "present",
+          "1012": "present",
+          "1013": "present",
+          "1014": "present",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-25",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "present",
+          "1005": "late",
+          "1006": "late",
+          "1007": "absent",
+          "1008": "late",
+          "1009": "present",
+          "1010": "present",
+          "1011": "late",
+          "1012": "present",
+          "1013": "absent",
+          "1014": "present",
+          "1015": "present"
+        }
+      }
+    ],
+    "SUB-102": [
+      {
+        "date": "2026-12-16",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "absent",
+          "1004": "present",
+          "1005": "present",
+          "1006": "present",
+          "1007": "present",
+          "1008": "present",
+          "1009": "present",
+          "1010": "absent",
+          "1011": "absent",
+          "1012": "present",
+          "1013": "present",
+          "1014": "present",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-17",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "present",
+          "1005": "present",
+          "1006": "present",
+          "1007": "present",
+          "1008": "absent",
+          "1009": "present",
+          "1010": "present",
+          "1011": "present",
+          "1012": "present",
+          "1013": "absent",
+          "1014": "present",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-18",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "present",
+          "1005": "present",
+          "1006": "present",
+          "1007": "present",
+          "1008": "present",
+          "1009": "present",
+          "1010": "present",
+          "1011": "present",
+          "1012": "present",
+          "1013": "absent",
+          "1014": "present",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-19",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "absent",
+          "1005": "absent",
+          "1006": "absent",
+          "1007": "present",
+          "1008": "absent",
+          "1009": "present",
+          "1010": "absent",
+          "1011": "present",
+          "1012": "present",
+          "1013": "present",
+          "1014": "present",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-20",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "absent",
+          "1005": "present",
+          "1006": "present",
+          "1007": "present",
+          "1008": "present",
+          "1009": "present",
+          "1010": "present",
+          "1011": "present",
+          "1012": "present",
+          "1013": "present",
+          "1014": "absent",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-21",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "present",
+          "1005": "present",
+          "1006": "present",
+          "1007": "present",
+          "1008": "absent",
+          "1009": "present",
+          "1010": "present",
+          "1011": "absent",
+          "1012": "present",
+          "1013": "present",
+          "1014": "present",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-22",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "present",
+          "1005": "present",
+          "1006": "absent",
+          "1007": "present",
+          "1008": "present",
+          "1009": "present",
+          "1010": "present",
+          "1011": "present",
+          "1012": "present",
+          "1013": "absent",
+          "1014": "present",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-23",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "present",
+          "1005": "present",
+          "1006": "present",
+          "1007": "present",
+          "1008": "absent",
+          "1009": "present",
+          "1010": "present",
+          "1011": "present",
+          "1012": "present",
+          "1013": "absent",
+          "1014": "present",
+          "1015": "absent"
+        }
+      },
+      {
+        "date": "2026-12-24",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "present",
+          "1005": "absent",
+          "1006": "present",
+          "1007": "present",
+          "1008": "present",
+          "1009": "present",
+          "1010": "present",
+          "1011": "present",
+          "1012": "present",
+          "1013": "present",
+          "1014": "present",
+          "1015": "absent"
+        }
+      },
+      {
+        "date": "2026-12-25",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "present",
+          "1005": "late",
+          "1006": "absent",
+          "1007": "present",
+          "1008": "absent",
+          "1009": "present",
+          "1010": "present",
+          "1011": "late",
+          "1012": "present",
+          "1013": "present",
+          "1014": "absent",
+          "1015": "present"
+        }
+      }
+    ],
+    "SUB-103": [
+      {
+        "date": "2026-12-16",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "absent",
+          "1005": "present",
+          "1006": "absent",
+          "1007": "present",
+          "1008": "present",
+          "1009": "present",
+          "1010": "present",
+          "1011": "present",
+          "1012": "present",
+          "1013": "present",
+          "1014": "present",
+          "1015": "absent"
+        }
+      },
+      {
+        "date": "2026-12-17",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "absent",
+          "1005": "present",
+          "1006": "absent",
+          "1007": "present",
+          "1008": "present",
+          "1009": "absent",
+          "1010": "present",
+          "1011": "present",
+          "1012": "present",
+          "1013": "present",
+          "1014": "present",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-18",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "absent",
+          "1002": "present",
+          "1003": "present",
+          "1004": "absent",
+          "1005": "present",
+          "1006": "present",
+          "1007": "present",
+          "1008": "present",
+          "1009": "present",
+          "1010": "present",
+          "1011": "present",
+          "1012": "present",
+          "1013": "present",
+          "1014": "absent",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-19",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "absent",
+          "1003": "present",
+          "1004": "present",
+          "1005": "present",
+          "1006": "present",
+          "1007": "present",
+          "1008": "present",
+          "1009": "absent",
+          "1010": "present",
+          "1011": "present",
+          "1012": "present",
+          "1013": "absent",
+          "1014": "absent",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-20",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "present",
+          "1005": "absent",
+          "1006": "absent",
+          "1007": "present",
+          "1008": "present",
+          "1009": "present",
+          "1010": "present",
+          "1011": "absent",
+          "1012": "present",
+          "1013": "present",
+          "1014": "present",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-21",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "present",
+          "1005": "present",
+          "1006": "present",
+          "1007": "present",
+          "1008": "present",
+          "1009": "absent",
+          "1010": "present",
+          "1011": "present",
+          "1012": "present",
+          "1013": "present",
+          "1014": "present",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-22",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "present",
+          "1005": "present",
+          "1006": "present",
+          "1007": "present",
+          "1008": "present",
+          "1009": "present",
+          "1010": "present",
+          "1011": "present",
+          "1012": "present",
+          "1013": "present",
+          "1014": "present",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-23",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "absent",
+          "1002": "present",
+          "1003": "present",
+          "1004": "present",
+          "1005": "present",
+          "1006": "absent",
+          "1007": "present",
+          "1008": "present",
+          "1009": "absent",
+          "1010": "absent",
+          "1011": "present",
+          "1012": "present",
+          "1013": "present",
+          "1014": "absent",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-24",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "absent",
+          "1003": "present",
+          "1004": "present",
+          "1005": "present",
+          "1006": "present",
+          "1007": "present",
+          "1008": "present",
+          "1009": "present",
+          "1010": "present",
+          "1011": "present",
+          "1012": "present",
+          "1013": "absent",
+          "1014": "absent",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-25",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "late",
+          "1002": "present",
+          "1003": "present",
+          "1004": "late",
+          "1005": "absent",
+          "1006": "late",
+          "1007": "present",
+          "1008": "late",
+          "1009": "absent",
+          "1010": "present",
+          "1011": "absent",
+          "1012": "present",
+          "1013": "late",
+          "1014": "present",
+          "1015": "absent"
+        }
+      }
+    ],
+    "SUB-104": [
+      {
+        "date": "2026-12-16",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "present",
+          "1005": "absent",
+          "1006": "present",
+          "1007": "absent",
+          "1008": "absent",
+          "1009": "present",
+          "1010": "present",
+          "1011": "present",
+          "1012": "present",
+          "1013": "absent",
+          "1014": "present",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-17",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "present",
+          "1005": "present",
+          "1006": "present",
+          "1007": "absent",
+          "1008": "present",
+          "1009": "present",
+          "1010": "absent",
+          "1011": "present",
+          "1012": "present",
+          "1013": "present",
+          "1014": "absent",
+          "1015": "absent"
+        }
+      },
+      {
+        "date": "2026-12-18",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "present",
+          "1005": "present",
+          "1006": "absent",
+          "1007": "absent",
+          "1008": "absent",
+          "1009": "present",
+          "1010": "present",
+          "1011": "present",
+          "1012": "present",
+          "1013": "present",
+          "1014": "present",
+          "1015": "absent"
+        }
+      },
+      {
+        "date": "2026-12-19",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "absent",
+          "1004": "present",
+          "1005": "present",
+          "1006": "present",
+          "1007": "absent",
+          "1008": "present",
+          "1009": "present",
+          "1010": "present",
+          "1011": "absent",
+          "1012": "present",
+          "1013": "present",
+          "1014": "present",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-20",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "present",
+          "1005": "present",
+          "1006": "present",
+          "1007": "absent",
+          "1008": "absent",
+          "1009": "present",
+          "1010": "absent",
+          "1011": "present",
+          "1012": "present",
+          "1013": "absent",
+          "1014": "present",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-21",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "present",
+          "1005": "absent",
+          "1006": "absent",
+          "1007": "absent",
+          "1008": "present",
+          "1009": "present",
+          "1010": "present",
+          "1011": "present",
+          "1012": "present",
+          "1013": "absent",
+          "1014": "present",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-22",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "present",
+          "1005": "present",
+          "1006": "present",
+          "1007": "absent",
+          "1008": "absent",
+          "1009": "present",
+          "1010": "present",
+          "1011": "present",
+          "1012": "present",
+          "1013": "present",
+          "1014": "absent",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-23",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "present",
+          "1005": "present",
+          "1006": "present",
+          "1007": "absent",
+          "1008": "present",
+          "1009": "present",
+          "1010": "present",
+          "1011": "present",
+          "1012": "present",
+          "1013": "present",
+          "1014": "present",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-24",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "absent",
+          "1005": "present",
+          "1006": "absent",
+          "1007": "absent",
+          "1008": "absent",
+          "1009": "present",
+          "1010": "present",
+          "1011": "absent",
+          "1012": "present",
+          "1013": "present",
+          "1014": "present",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-25",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "late",
+          "1002": "present",
+          "1003": "present",
+          "1004": "absent",
+          "1005": "late",
+          "1006": "late",
+          "1007": "absent",
+          "1008": "late",
+          "1009": "present",
+          "1010": "present",
+          "1011": "late",
+          "1012": "present",
+          "1013": "absent",
+          "1014": "present",
+          "1015": "late"
+        }
+      }
+    ],
+    "SUB-105": [
+      {
+        "date": "2026-12-16",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "present",
+          "1005": "present",
+          "1006": "absent",
+          "1007": "present",
+          "1008": "present",
+          "1009": "present",
+          "1010": "present",
+          "1011": "present",
+          "1012": "present",
+          "1013": "present",
+          "1014": "absent",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-17",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "absent",
+          "1003": "present",
+          "1004": "present",
+          "1005": "present",
+          "1006": "present",
+          "1007": "present",
+          "1008": "present",
+          "1009": "present",
+          "1010": "present",
+          "1011": "absent",
+          "1012": "present",
+          "1013": "absent",
+          "1014": "present",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-18",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "present",
+          "1005": "present",
+          "1006": "present",
+          "1007": "present",
+          "1008": "present",
+          "1009": "present",
+          "1010": "present",
+          "1011": "absent",
+          "1012": "present",
+          "1013": "absent",
+          "1014": "present",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-19",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "present",
+          "1005": "present",
+          "1006": "absent",
+          "1007": "present",
+          "1008": "present",
+          "1009": "present",
+          "1010": "present",
+          "1011": "present",
+          "1012": "present",
+          "1013": "present",
+          "1014": "present",
+          "1015": "absent"
+        }
+      },
+      {
+        "date": "2026-12-20",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "absent",
+          "1002": "present",
+          "1003": "present",
+          "1004": "present",
+          "1005": "present",
+          "1006": "present",
+          "1007": "present",
+          "1008": "present",
+          "1009": "present",
+          "1010": "present",
+          "1011": "present",
+          "1012": "present",
+          "1013": "present",
+          "1014": "present",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-21",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "present",
+          "1005": "present",
+          "1006": "present",
+          "1007": "present",
+          "1008": "present",
+          "1009": "present",
+          "1010": "present",
+          "1011": "present",
+          "1012": "present",
+          "1013": "present",
+          "1014": "absent",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-22",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "absent",
+          "1003": "present",
+          "1004": "absent",
+          "1005": "present",
+          "1006": "absent",
+          "1007": "present",
+          "1008": "present",
+          "1009": "present",
+          "1010": "present",
+          "1011": "absent",
+          "1012": "present",
+          "1013": "absent",
+          "1014": "present",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-23",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "absent",
+          "1005": "present",
+          "1006": "present",
+          "1007": "present",
+          "1008": "present",
+          "1009": "present",
+          "1010": "present",
+          "1011": "absent",
+          "1012": "present",
+          "1013": "absent",
+          "1014": "present",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-24",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "present",
+          "1002": "present",
+          "1003": "present",
+          "1004": "present",
+          "1005": "present",
+          "1006": "present",
+          "1007": "present",
+          "1008": "late",
+          "1009": "present",
+          "1010": "absent",
+          "1011": "present",
+          "1012": "present",
+          "1013": "present",
+          "1014": "present",
+          "1015": "present"
+        }
+      },
+      {
+        "date": "2026-12-25",
+        "markedBy": "prof_sharma",
+        "marks": {
+          "1001": "absent",
+          "1002": "late",
+          "1003": "present",
+          "1004": "late",
+          "1005": "late",
+          "1006": "absent",
+          "1007": "late",
+          "1008": "late",
+          "1009": "late",
+          "1010": "present",
+          "1011": "late",
+          "1012": "present",
+          "1013": "late",
+          "1014": "late",
+          "1015": "late"
+        }
+      }
+    ]
+  }
 }
