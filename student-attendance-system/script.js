@@ -272,6 +272,20 @@ function unreadCount(studentId) {
   return myNotifications(studentId).filter(n => !n.read).length;
 }
 
+function isSafeImageDataUrl(url) {
+  return typeof url === 'string' && /^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(url);
+}
+
+function avatarHtml(student, sizeClass = 'avatar-sm') {
+  const name = student?.name || '?';
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  const initials = ((parts[0]?.[0] || '') + (parts[1]?.[0] || '')).toUpperCase() || '?';
+  if (student && isSafeImageDataUrl(student.avatar)) {
+    return `<span class="avatar ${sizeClass}"><img src="${student.avatar}" alt="${esc(name)}"></span>`;
+  }
+  return `<span class="avatar ${sizeClass}" aria-hidden="true">${esc(initials)}</span>`;
+}
+
 function header() {
   const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
   const navItems = !user
@@ -290,6 +304,7 @@ function header() {
       : [
           ['report', 'My Attendance'],
           ['inbox', 'Notifications'],
+          ['profile', 'Profile'],
           ['home', 'Overview'],
           ['help', 'Help']
         ];
@@ -302,9 +317,12 @@ function header() {
       </button>`
     : '';
 
-  const userBadge = user
-    ? `<span class="user-pill"><span class="user-dot"></span>${esc(user.role === 'teacher' ? user.name : `${user.name} (${user.id})`)}</span>`
-    : '';
+  const meStu = user?.role === 'student' ? db.students.find(s => s.id === user.id) : null;
+  const userBadge = !user
+    ? ''
+    : user.role === 'student'
+      ? `<button class="user-pill user-pill-btn" data-go="profile" title="Open My Profile">${avatarHtml(meStu, 'avatar-xs')}<span>${esc(user.name)} (${esc(user.id)})</span></button>`
+      : `<span class="user-pill"><span class="user-dot"></span>${esc(user.name)}</span>`;
 
   $('#top').innerHTML = `
     <div class="header-inner">
@@ -499,17 +517,23 @@ function renderStudentPortal() {
 
     <div class="card">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
-        <div>
-          <span class="tag" style="margin-bottom:8px">Student Attendance Report</span>
-          <h1>${esc(me.name)}</h1>
-          <p class="muted">
-            <span class="mono">${esc(me.id)}</span> · Group ${esc(me.group || 'A')}
-            ${me.email ? ` · ${esc(me.email)}` : ''}
-          </p>
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+          ${avatarHtml(me, 'avatar-md')}
+          <div>
+            <span class="tag" style="margin-bottom:8px">Student Attendance Report</span>
+            <h1>${esc(me.name)}</h1>
+            <p class="muted">
+              <span class="mono">${esc(me.id)}</span> · Group ${esc(me.group || 'A')}
+              ${me.email ? ` · ${esc(me.email)}` : ''}
+            </p>
+          </div>
         </div>
         <div style="text-align:right">
           <div class="kpi-val">${fmt(overall.pct)}</div>
-          <div style="margin-top:6px">${badge(overall)}</div>
+          <div style="margin-top:6px;display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap">
+            ${badge(overall)}
+            <button class="secondary" data-go="profile">Profile Photo</button>
+          </div>
         </div>
       </div>
       <div class="progress-track" style="margin-top:16px">
@@ -1084,7 +1108,7 @@ function renderManageStudents() {
         S.map((s, i) => `
           <tr class="stu">
             <td class="mono">${esc(s.id)}</td>
-            <td><strong>${esc(s.name)}</strong></td>
+            <td><div style="display:flex;align-items:center;gap:10px">${avatarHtml(s, 'avatar-sm')}<strong>${esc(s.name)}</strong></div></td>
             <td>${esc(s.group || 'A')}</td>
             <td class="small muted">${esc(s.email || '—')}</td>
             <td>${badge(stat(s.id))}</td>
@@ -1143,6 +1167,63 @@ function applyFilter() {
   });
 }
 
+function renderStudentProfile() {
+  const me = db.students.find(s => s.id === user.id);
+  if (!me) { user = null; return renderHome(); }
+  const overall = stat(me.id);
+  const hasPhoto = isSafeImageDataUrl(me.avatar);
+
+  return `
+    <div style="max-width:760px;margin:0 auto">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h1>My Profile</h1>
+            <p class="muted small">Upload or update your profile picture stored in the database.</p>
+          </div>
+          <button class="secondary" data-go="report">Back to Attendance</button>
+        </div>
+
+        <div class="profile-upload-row" style="margin-bottom:20px">
+          ${avatarHtml(me, 'avatar-lg')}
+          <div style="flex:1;min-width:220px">
+            <h2 style="margin-bottom:4px">${esc(me.name)}</h2>
+            <p class="muted small" style="margin-bottom:12px">
+              Student ID: <strong class="mono">${esc(me.id)}</strong> · Group ${esc(me.group || 'A')}
+            </p>
+            <div class="bar" style="margin-bottom:8px">
+              <label class="file-upload-btn primary">
+                ${hasPhoto ? 'Change Profile Picture' : 'Upload Profile Picture'}
+                <input type="file" id="avatar-upload" accept="image/*" hidden>
+              </label>
+              ${hasPhoto ? '<button type="button" class="danger-btn" id="remove-avatar">Remove Photo</button>' : ''}
+            </div>
+            <p class="muted small">Supports JPG, PNG, or WebP. Automatically cropped to square and saved to <span class="mono">database.json</span>.</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:0">
+          <div class="notice-item">
+            <div class="muted small">Student ID</div>
+            <strong class="mono">${esc(me.id)}</strong>
+          </div>
+          <div class="notice-item">
+            <div class="muted small">Group</div>
+            <strong>Group ${esc(me.group || 'A')}</strong>
+          </div>
+          <div class="notice-item">
+            <div class="muted small">Email</div>
+            <strong>${esc(me.email || 'Not set')}</strong>
+          </div>
+          <div class="notice-item">
+            <div class="muted small">Overall Attendance</div>
+            <div style="margin-top:4px">${badge(overall)}</div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
 function view() {
   header();
   footer();
@@ -1152,7 +1233,11 @@ function view() {
   if (page === 'auth' || !user) { v.innerHTML = renderAuth(); return; }
 
   if (user.role === 'student') {
-    v.innerHTML = page === 'inbox' ? renderStudentInbox() : renderStudentPortal();
+    v.innerHTML = page === 'inbox'
+      ? renderStudentInbox()
+      : page === 'profile'
+        ? renderStudentProfile()
+        : renderStudentPortal();
     return;
   }
 
@@ -1173,6 +1258,32 @@ function go(nextPage) {
   markStatusFilter = 'ALL';
   view();
   window.scrollTo?.({ top: 0, behavior: 'smooth' });
+}
+
+function resizeImageToAvatar(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Read failed'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Decode failed'));
+      img.onload = () => {
+        const size = 256;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return reject(new Error('Canvas unavailable'));
+        const minSide = Math.min(img.width, img.height);
+        const sx = (img.width - minSide) / 2;
+        const sy = (img.height - minSide) / 2;
+        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+        resolve(canvas.toDataURL('image/jpeg', 0.84));
+      };
+      img.src = String(reader.result || '');
+    };
+    reader.readAsDataURL(file);
+  });
 }
 
 function download(name, text, type) {
@@ -1279,6 +1390,23 @@ document.addEventListener('change', async e => {
     const stu = db.students.find(s => s.id === notifStudentId);
     notifFormat = defaultFormatForStudent(stu);
     view();
+  }
+  else if (t.id === 'avatar-upload' && t.files?.[0]) {
+    if (!user || user.role !== 'student') return;
+    const file = t.files[0];
+    if (!file.type.startsWith('image/')) return toast('Select an image file (JPG, PNG, or WebP).', 'error');
+    if (file.size > 10 * 1024 * 1024) return toast('Image file must be under 10 MB.', 'error');
+    try {
+      const dataUrl = await resizeImageToAvatar(file);
+      if (!isSafeImageDataUrl(dataUrl)) throw new Error();
+      const stu = db.students.find(s => s.id === user.id);
+      if (!stu) return;
+      stu.avatar = dataUrl;
+      persist('Profile picture uploaded and saved!');
+      view();
+    } catch {
+      toast('Could not process that image file.', 'error');
+    }
   }
   else if (t.id === 'restore' && t.files[0]) {
     try {
@@ -1453,6 +1581,17 @@ document.addEventListener('click', e => {
   if (b.id === 'test-push') {
     fireBrowserPopup('Attendance Tracker Test', 'Desktop popup notifications are working!');
     return toast('Test desktop popup triggered.', 'info');
+  }
+
+  if (b.id === 'remove-avatar') {
+    if (!user || user.role !== 'student') return;
+    const stu = db.students.find(s => s.id === user.id);
+    if (stu) {
+      delete stu.avatar;
+      persist('Profile picture removed.', 'info');
+      view();
+    }
+    return;
   }
 
   if (b.id === 'add') {
