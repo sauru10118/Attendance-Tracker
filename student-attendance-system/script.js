@@ -5,7 +5,6 @@ const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toIS
 
 const STORAGE_KEY = 'attendance-tracker-v4';
 const THEME_KEY = 'attendance-theme';
-const TEACHER_ACCESS_CODE = 'TEACH-2026';
 const SAFE = 80;
 const MIN = 75;
 
@@ -21,12 +20,12 @@ const ICONS = {
   logo: `<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
     <defs>
       <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#1d4ed8"/>
-        <stop offset="100%" stop-color="#0284c7"/>
+        <stop offset="0%" stop-color="#6d1a2e"/>
+        <stop offset="100%" stop-color="#4e0f1f"/>
       </linearGradient>
     </defs>
-    <rect width="36" height="36" rx="10" fill="url(#lg)"/>
-    <path d="M10 18.5l5.5 5.5L26 13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect width="36" height="36" rx="10" fill="url(#lg)" stroke="#d4af63" stroke-width="1.5"/>
+    <path d="M10 18.5l5.5 5.5L26 13" fill="none" stroke="#fdfaf5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>`,
   sun: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
   moon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
@@ -74,7 +73,6 @@ let dbApiConnected = false;
 let user = null;
 let page = 'home';
 let authRole = 'student';
-let authMode = 'login';
 let course = 'SUB-101';
 let date = today;
 let draft = null;
@@ -88,21 +86,39 @@ let pendingDelete = null;
 const ALERT_FORMATS = {
   late: {
     label: 'Continuous Late',
-    hint: 'For frequent late arrivals',
-    title: 'Continuous Late Notice ({{overall}})',
-    message: 'Hi {{name}}, you have {{lateCount}} late mark(s) recorded. Your overall attendance is {{overall}}. Please arrive on time for upcoming classes.'
+    hint: 'Compulsory punctuality order',
+    title: 'OFFICIAL ORDER: CONTINUOUS LATE ARRIVALS ({{id}})',
+    message:
+      'Student Name: {{name}} | Student ID: {{id}} | Group: {{group}}\n' +
+      'Attendance Record: {{got}} / {{held}} Sessions Attended ({{overall}}) | Total Late Marks: {{lateCount}}\n' +
+      'Violation Classification: Repeated Tardiness Notice\n' +
+      'Mandatory Order: Report to every scheduled session before commencement time without exception.\n' +
+      'Compulsory Instruction: Subsequent late arrivals will be treated as unexcused absences for disciplinary review.\n' +
+      'Immediate Compliance: Acknowledge this directive upon receipt and maintain strict punctuality effective immediately.'
   },
   warn: {
     label: 'Warning (75%–79.9%)',
-    hint: 'Close to 75% cutoff',
-    title: 'Attendance Warning ({{overall}})',
-    message: 'Hi {{name}}, your overall attendance is {{overall}} (Warning zone). Please attend upcoming classes regularly so you stay above 75%.'
+    hint: 'Mandatory attendance directive',
+    title: 'OFFICIAL DIRECTIVE: ATTENDANCE WARNING ({{overall}})',
+    message:
+      'Student Name: {{name}} | Student ID: {{id}} | Group: {{group}}\n' +
+      'Attendance Record: {{got}} / {{held}} Sessions Attended ({{overall}}) | Late Marks: {{lateCount}}\n' +
+      'Status Classification: Warning Zone (75.0% to below 80.0%) | Allowed Buffer: {{margin}} session(s)\n' +
+      'Mandatory Order: Uninterrupted attendance in all upcoming lectures and practicals is hereby compulsory.\n' +
+      'Compulsory Instruction: Any further absence will immediately drop your standing below the 75.0% mandatory cutoff.\n' +
+      'Immediate Compliance: Submit written justification to the course instructor for all prior absences without delay.'
   },
   short: {
     label: 'Below 75%',
-    hint: 'Urgent shortage alert',
-    title: 'Attendance Below 75% ({{overall}})',
-    message: 'Hi {{name}}, your overall attendance is {{overall}}, which is below 75%. Low subjects: {{shortSubjects}}. Please attend upcoming sessions and meet your teacher.'
+    hint: 'Compulsory shortage order',
+    title: 'COMPULSORY ORDER: CRITICAL ATTENDANCE SHORTAGE ({{overall}})',
+    message:
+      'Student Name: {{name}} | Student ID: {{id}} | Group: {{group}}\n' +
+      'Attendance Record: {{got}} / {{held}} Sessions Attended ({{overall}}) | Late Marks: {{lateCount}}\n' +
+      'Affected Shortage Subjects (Below 75.0%): {{shortSubjects}}\n' +
+      'Mandatory Order: Attend the next {{needed}} consecutive session(s) without a single absence to restore 75.0%.\n' +
+      'Compulsory Instruction: Non-compliance with this order will result in automatic disqualification from assessment eligibility.\n' +
+      'Immediate Compliance: Report in person to your instructor within 24 hours and execute an attendance recovery undertaking.'
   }
 };
 
@@ -261,7 +277,6 @@ function header() {
   const navItems = !user
     ? [
         ['home', 'Home'],
-        ['auth', 'Login & Register'],
         ['help', 'Help']
       ]
     : user.role === 'teacher'
@@ -270,7 +285,7 @@ function header() {
           ['mark', 'Mark Attendance'],
           ['alerts', 'Notifications'],
           ['reports', 'Reports'],
-          ['search', 'Students']
+          ['search', 'Accounts']
         ]
       : [
           ['report', 'My Attendance'],
@@ -304,7 +319,7 @@ function header() {
         ${navItems.map(([k, label]) => `<button class="nav-btn ${page === k ? 'on' : ''}" data-go="${k}">${label}</button>`).join('')}
         ${bellBtn}
         ${userBadge}
-        ${user ? `<button class="nav-btn" id="logout">Sign Out</button>` : `<button class="nav-btn nav-cta" data-auth-tab="student:register">Register</button>`}
+        ${user ? `<button class="nav-btn" id="logout">Sign Out</button>` : `<button class="nav-btn nav-cta" data-auth-tab="student:login">Sign In</button>`}
         <button class="icon-btn" id="theme-toggle" title="Toggle light/dark theme" aria-label="Toggle theme">
           ${isDark ? ICONS.sun : ICONS.moon}
         </button>
@@ -355,7 +370,6 @@ function renderHome() {
         <div class="hero-actions">
           ${!user ? `
             <button class="btn-hero-primary" data-auth-tab="student:login">Sign In</button>
-            <button class="btn-hero-ghost" data-auth-tab="student:register">Register Account</button>
           ` : `
             <button class="btn-hero-primary" data-go="${user.role === 'teacher' ? 'dash' : 'report'}">Open ${user.role === 'teacher' ? 'Teacher Dashboard' : 'My Report'}</button>
           `}
@@ -399,7 +413,6 @@ function renderHome() {
 
 function renderAuth() {
   const isStudent = authRole === 'student';
-  const isLogin = authMode === 'login';
 
   const studentLoginForm = `
     <h2>Student Sign In</h2>
@@ -409,52 +422,14 @@ function renderAuth() {
       <input id="s-login-id" placeholder="Enter Student ID" autocomplete="username">
     </div>
     <div class="field">
-      <label for="s-login-pw">Password <span class="muted">(if set for your account)</span></label>
+      <label for="s-login-pw">Password</label>
       <input id="s-login-pw" type="password" placeholder="Enter password" autocomplete="current-password">
     </div>
     <button class="primary" id="sbtn" style="width:100%">Sign In as Student</button>`;
 
-  const studentRegisterForm = `
-    <h2>Student Registration</h2>
-    <p class="muted small" style="margin-bottom:16px">Create your student account to track attendance and receive in-app notifications.</p>
-    <div class="field-row">
-      <div class="field">
-        <label for="sr-name">Full Name</label>
-        <input id="sr-name" placeholder="Enter full name">
-      </div>
-      <div class="field">
-        <label for="sr-id">Student ID (Unique)</label>
-        <input id="sr-id" placeholder="Enter Student ID">
-      </div>
-    </div>
-    <div class="field-row">
-      <div class="field">
-        <label for="sr-grp">Group</label>
-        <select id="sr-grp">
-          <option value="A">Group A</option>
-          <option value="B">Group B</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="sr-email">Email Address (Optional)</label>
-        <input id="sr-email" type="email" placeholder="Enter email address">
-      </div>
-    </div>
-    <div class="field-row">
-      <div class="field">
-        <label for="sr-pw">Password</label>
-        <input id="sr-pw" type="password" placeholder="Min. 4 characters">
-      </div>
-      <div class="field">
-        <label for="sr-pw2">Confirm Password</label>
-        <input id="sr-pw2" type="password" placeholder="Re-enter password">
-      </div>
-    </div>
-    <button class="primary" id="sr-btn" style="width:100%">Create Student Account</button>`;
-
   const teacherLoginForm = `
     <h2>Teacher Sign In</h2>
-    <p class="muted small" style="margin-bottom:16px">Mark daily attendance, manage student lists, and export attendance reports.</p>
+    <p class="muted small" style="margin-bottom:16px">Mark daily attendance, register students or teachers, and export reports.</p>
     <div class="field">
       <label for="tu">Username</label>
       <input id="tu" placeholder="Enter username" autocomplete="username">
@@ -465,76 +440,21 @@ function renderAuth() {
     </div>
     <button class="primary" id="tbtn" style="width:100%">Sign In as Teacher</button>`;
 
-  const teacherRegisterForm = `
-    <h2>Teacher Registration</h2>
-    <p class="muted small" style="margin-bottom:16px">Create a new teacher account to manage attendance and reports.</p>
-    <div class="field-row">
-      <div class="field">
-        <label for="tr-name">Full Name</label>
-        <input id="tr-name" placeholder="Enter full name">
-      </div>
-      <div class="field">
-        <label for="tr-user">Username (Unique)</label>
-        <input id="tr-user" placeholder="Enter username">
-      </div>
-    </div>
-    <div class="field-row">
-      <div class="field">
-        <label for="tr-title">Title / Role</label>
-        <select id="tr-title">
-          <option value="Instructor">Instructor</option>
-          <option value="Senior Instructor">Senior Instructor</option>
-          <option value="Lead Instructor">Lead Instructor</option>
-          <option value="Coordinator">Coordinator</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="tr-code">Access Code</label>
-        <input id="tr-code" placeholder="Enter access code">
-      </div>
-    </div>
-    <div class="field">
-      <label for="tr-email">Email Address (Optional)</label>
-      <input id="tr-email" type="email" placeholder="Enter email address">
-    </div>
-    <div class="field-row">
-      <div class="field">
-        <label for="tr-pw">Password</label>
-        <input id="tr-pw" type="password" placeholder="Min. 6 characters">
-      </div>
-      <div class="field">
-        <label for="tr-pw2">Confirm Password</label>
-        <input id="tr-pw2" type="password" placeholder="Re-enter password">
-      </div>
-    </div>
-    <div class="notice-banner small" style="margin-bottom:14px">
-      Teacher registration access code: <strong class="mono">${TEACHER_ACCESS_CODE}</strong>
-    </div>
-    <button class="primary" id="tr-btn" style="width:100%">Create Teacher Account</button>`;
-
-  const formBody = isStudent
-    ? (isLogin ? studentLoginForm : studentRegisterForm)
-    : (isLogin ? teacherLoginForm : teacherRegisterForm);
-
   return `
     <div class="auth-shell">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px">
         <div>
-          <h1>Login &amp; Registration</h1>
-          <p class="muted">Select Student or Teacher to sign in or create a new account.</p>
+          <h1>Portal Sign In</h1>
+          <p class="muted">Sign in only. Student and teacher accounts are registered inside the Teacher Portal.</p>
         </div>
         <div class="segmented" role="tablist" aria-label="Select role">
-          <button class="${isStudent ? 'active' : ''}" data-auth-tab="student:${authMode}">Student</button>
-          <button class="${!isStudent ? 'active' : ''}" data-auth-tab="teacher:${authMode}">Teacher</button>
+          <button class="${isStudent ? 'active' : ''}" data-auth-tab="student:login">Student</button>
+          <button class="${!isStudent ? 'active' : ''}" data-auth-tab="teacher:login">Teacher</button>
         </div>
       </div>
 
       <div class="card">
-        <div class="segmented" style="margin-bottom:18px" role="tablist" aria-label="Sign in or register">
-          <button class="${isLogin ? 'active' : ''}" data-auth-tab="${authRole}:login">Sign In</button>
-          <button class="${!isLogin ? 'active' : ''}" data-auth-tab="${authRole}:register">Register</button>
-        </div>
-        ${formBody}
+        ${isStudent ? studentLoginForm : teacherLoginForm}
       </div>
     </div>`;
 }
@@ -775,12 +695,19 @@ function getNotifTargets() {
 function fillNotifText(template, student) {
   const t = stat(student.id);
   const shortSubs = SUBJECTS.filter(c => stat(student.id, c[0]).zone === 'short').map(c => c[0]).join(', ') || 'None';
+  const needed = t.held && t.pct < MIN ? Math.max(1, Math.ceil((MIN * t.held - 100 * t.got) / (100 - MIN))) : 0;
+  const margin = t.held && t.pct >= MIN ? Math.max(0, Math.floor((100 * t.got - MIN * t.held) / MIN)) : 0;
   return template
     .replaceAll('{{name}}', student.name)
     .replaceAll('{{id}}', student.id)
+    .replaceAll('{{group}}', student.group || 'A')
+    .replaceAll('{{got}}', String(t.got))
+    .replaceAll('{{held}}', String(t.held))
     .replaceAll('{{overall}}', fmt(t.pct))
     .replaceAll('{{lateCount}}', String(t.late))
-    .replaceAll('{{shortSubjects}}', shortSubs);
+    .replaceAll('{{shortSubjects}}', shortSubs)
+    .replaceAll('{{needed}}', String(needed))
+    .replaceAll('{{margin}}', String(margin));
 }
 
 function renderTeacherAlerts() {
@@ -906,7 +833,7 @@ function renderStudentInbox() {
             </div>
             <span class="muted small mono">${esc(n.date)} ${esc(n.time || '')}</span>
           </div>
-          <p class="small">${esc(n.message)}</p>
+          <p class="small notif-msg">${esc(n.message)}</p>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
             <span class="muted small">From: ${esc(n.sender || 'Teacher')}</span>
             ${n.read ? '<span class="muted small">Read</span>' : `<button class="secondary" data-read-notif="${esc(n.id)}">Mark as Read</button>`}
@@ -1102,16 +1029,49 @@ function renderReports() {
 
 function renderManageStudents() {
   const S = db.students;
+  const T = db.teachers || [];
   return `
-    <div class="card">
-      <h2>Add New Student</h2>
-      <div class="field-row">
-        <div class="field"><label for="nu">Student ID</label><input id="nu" placeholder="Enter Student ID"></div>
-        <div class="field"><label for="nn">Full Name</label><input id="nn" placeholder="Enter full name"></div>
-        <div class="field"><label for="ns">Group</label><select id="ns"><option value="A">Group A</option><option value="B">Group B</option></select></div>
+    <div class="grid-2" style="align-items:start">
+      <div class="card">
+        <h2>Register New Student</h2>
+        <p class="muted small" style="margin-bottom:14px">Only teachers can register student accounts and assign login passwords.</p>
+        <div class="field-row">
+          <div class="field"><label for="nu">Student ID</label><input id="nu" placeholder="Enter Student ID"></div>
+          <div class="field"><label for="nn">Full Name</label><input id="nn" placeholder="Enter full name"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="ns">Group</label><select id="ns"><option value="A">Group A</option><option value="B">Group B</option></select></div>
+          <div class="field"><label for="np">Student Password</label><input id="np" type="password" placeholder="Min. 4 characters"></div>
+        </div>
         <div class="field"><label for="ne">Email Address (Optional)</label><input id="ne" type="email" placeholder="Enter email address"></div>
+        <button class="primary" id="add">Register Student</button>
       </div>
-      <button class="primary" id="add">Add Student</button>
+
+      <div class="card">
+        <h2>Register New Teacher</h2>
+        <p class="muted small" style="margin-bottom:14px">Add another teacher account from inside the Teacher Portal.</p>
+        <div class="field-row">
+          <div class="field"><label for="tr-name">Full Name</label><input id="tr-name" placeholder="Enter full name"></div>
+          <div class="field"><label for="tr-user">Username (Unique)</label><input id="tr-user" placeholder="Enter username"></div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="tr-title">Title / Role</label>
+            <select id="tr-title">
+              <option value="Instructor">Instructor</option>
+              <option value="Senior Instructor">Senior Instructor</option>
+              <option value="Lead Instructor">Lead Instructor</option>
+              <option value="Coordinator">Coordinator</option>
+            </select>
+          </div>
+          <div class="field"><label for="tr-email">Email Address (Optional)</label><input id="tr-email" type="email" placeholder="Enter email address"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="tr-pw">Password</label><input id="tr-pw" type="password" placeholder="Min. 4 characters"></div>
+          <div class="field"><label for="tr-pw2">Confirm Password</label><input id="tr-pw2" type="password" placeholder="Re-enter password"></div>
+        </div>
+        <button class="primary" id="tr-btn">Register Teacher</button>
+      </div>
     </div>
 
     <div class="card">
@@ -1135,7 +1095,24 @@ function renderManageStudents() {
             </td>
           </tr>
         `).join('')
-      ) : '<p class="muted small">No students added yet. Use the form above to add students manually.</p>'}
+      ) : '<p class="muted small">No students registered yet. Use the Register New Student form above.</p>'}
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Registered Teachers (${T.length})</h2>
+      </div>
+      ${table(
+        ['Username', 'Name', 'Role', 'Email'],
+        T.map(t => `
+          <tr>
+            <td class="mono">${esc(t.username)}</td>
+            <td><strong>${esc(t.name)}</strong></td>
+            <td><span class="tag">${esc(t.roleTitle || 'Instructor')}</span></td>
+            <td class="small muted">${esc(t.email || '—')}</td>
+          </tr>
+        `).join('')
+      )}
     </div>`;
 }
 
@@ -1150,8 +1127,8 @@ function renderHelp() {
       </div>
       <div class="card">
         <h2>Portal Guide</h2>
-        <div class="notice-item"><strong>Student Access</strong><div class="muted small">Register a new student account or have your teacher add you, then sign in with your Student ID to view attendance and notifications.</div></div>
-        <div class="notice-item"><strong>Teacher Access</strong><div class="muted small">Sign in to mark attendance (Present / Late / Absent), add students, export CSV/JSON reports, and send in-app notifications.</div></div>
+        <div class="notice-item"><strong>Student Access</strong><div class="muted small">Students cannot self-register. Sign in using the Student ID and password provided by your teacher to view attendance and notifications.</div></div>
+        <div class="notice-item"><strong>Teacher Access</strong><div class="muted small">Sign in to mark attendance (Present / Late / Absent), register new students or teachers under <strong>Accounts</strong>, export reports, and send in-app notifications.</div></div>
       </div>
     </div>`;
 }
@@ -1333,9 +1310,8 @@ document.addEventListener('click', e => {
   if (b.dataset.go) return go(b.dataset.go);
 
   if (b.dataset.authTab) {
-    const [r, m] = b.dataset.authTab.split(':');
-    authRole = r;
-    authMode = m;
+    const [r] = b.dataset.authTab.split(':');
+    authRole = r === 'teacher' ? 'teacher' : 'student';
     return go('auth');
   }
 
@@ -1349,49 +1325,26 @@ document.addEventListener('click', e => {
   if (b.id === 'sbtn') return loginStudent($('#s-login-id').value, $('#s-login-pw').value);
   if (b.id === 'tbtn') return loginTeacher($('#tu').value, $('#tp').value);
 
-  if (b.id === 'sr-btn') {
-    const name = $('#sr-name').value.trim();
-    const id = $('#sr-id').value.trim().toUpperCase();
-    const group = $('#sr-grp').value;
-    const email = $('#sr-email').value.trim();
-    const pw = $('#sr-pw').value;
-    const pw2 = $('#sr-pw2').value;
-
-    if (!name || !id) return toast('Enter your full name and Student ID.', 'error');
-    if (id.length < 4) return toast('Student ID must be at least 4 characters.', 'error');
-    if (db.students.some(s => s.id === id)) return toast('That Student ID is already registered.', 'error');
-    if (email && !email.includes('@')) return toast('Enter a valid email address.', 'error');
-    if (pw.length < 4) return toast('Password must be at least 4 characters.', 'error');
-    if (pw !== pw2) return toast('Passwords do not match.', 'error');
-
-    db.students.push({ id, name, group, email, password: pw });
-    persist(`Welcome, ${name}! Registration complete.`);
-    user = { role: 'student', id, name };
-    startNotifPolling(id);
-    return go('report');
-  }
-
   if (b.id === 'tr-btn') {
+    if (!user || user.role !== 'teacher') return toast('Only signed-in teachers can register teacher accounts.', 'error');
     const name = $('#tr-name').value.trim();
     const username = $('#tr-user').value.trim().toLowerCase();
     const roleTitle = $('#tr-title').value;
-    const code = $('#tr-code').value.trim().toUpperCase();
     const email = $('#tr-email').value.trim();
     const pw = $('#tr-pw').value;
     const pw2 = $('#tr-pw2').value;
 
-    if (!name || !username) return toast('Enter your full name and username.', 'error');
+    if (!name || !username) return toast('Enter full name and username.', 'error');
     if (!/^[a-z0-9_.-]{3,30}$/.test(username)) return toast('Username must be 3–30 characters (letters, numbers, _, ., -).', 'error');
     if (db.teachers.some(t => t.username.toLowerCase() === username)) return toast('That username is already taken.', 'error');
-    if (code !== TEACHER_ACCESS_CODE) return toast(`Invalid access code. Use ${TEACHER_ACCESS_CODE}.`, 'error');
-    if (pw.length < 6) return toast('Password must be at least 6 characters.', 'error');
+    if (email && !email.includes('@')) return toast('Enter a valid email address.', 'error');
+    if (pw.length < 4) return toast('Password must be at least 4 characters.', 'error');
     if (pw !== pw2) return toast('Passwords do not match.', 'error');
 
     const teacher = { username, name, roleTitle, email, password: pw };
     db.teachers.push(teacher);
-    persist(`Welcome, ${name}! Teacher account created.`);
-    user = { role: 'teacher', ...teacher };
-    return go('dash');
+    persist(`Registered teacher ${name} (${username}).`);
+    return view();
   }
 
   if (b.dataset.course) { course = b.dataset.course; date = today; return go('mark'); }
@@ -1503,14 +1456,19 @@ document.addEventListener('click', e => {
   }
 
   if (b.id === 'add') {
+    if (!user || user.role !== 'teacher') return toast('Only signed-in teachers can register students.', 'error');
     const id = $('#nu').value.trim().toUpperCase();
     const name = $('#nn').value.trim();
     const group = $('#ns').value;
+    const password = $('#np').value;
     const email = $('#ne').value.trim();
     if (!id || !name) return toast('Enter both a Student ID and name.', 'error');
+    if (id.length < 4) return toast('Student ID must be at least 4 characters.', 'error');
     if (db.students.some(s => s.id === id)) return toast('That Student ID already exists.', 'error');
-    db.students.push({ id, name, group, email, password: '' });
-    persist(`Added ${name} (${id}).`);
+    if (password.length < 4) return toast('Student password must be at least 4 characters.', 'error');
+    if (email && !email.includes('@')) return toast('Enter a valid email address.', 'error');
+    db.students.push({ id, name, group, email, password });
+    persist(`Registered student ${name} (${id}).`);
     return view();
   }
 
@@ -1563,7 +1521,6 @@ async function initApp() {
         dbApiConnected = true;
         if (!notifStudentId && db.students[0]) notifStudentId = db.students[0].id;
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch {}
-        view();
         return;
       }
     }
@@ -1581,8 +1538,191 @@ async function initApp() {
       }
     }
   } catch {}
-
-  view();
 }
 
-initApp();
+function runPortalIntro() {
+  const canvas = $('#portal-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  if (!ctx) { canvas.remove(); return; }
+
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    canvas.remove();
+    return;
+  }
+
+  document.body.classList.add('portal-lock');
+
+  const TEXT = 'ATTENDANCE';
+  const FONT_FAMILY = "'Arial Black', 'Segoe UI Black', 'Inter', system-ui, sans-serif";
+  let vw = 0, vh = 0, dpr = 1, fontSize = 140, yPos = 320;
+  let cx = 600, cy = 320, maxScale = 140;
+  let isZooming = false;
+
+  function setupMetrics() {
+    vw = Math.max(320, window.innerWidth || 1200);
+    vh = Math.max(480, window.innerHeight || 700);
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(vw * dpr);
+    canvas.height = Math.round(vh * dpr);
+
+    yPos = Math.min(vh * 0.42, 330);
+
+    fontSize = Math.max(34, Math.round(vw * 0.145));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.font = `900 ${fontSize}px ${FONT_FAMILY}`;
+    const measuredW = ctx.measureText(TEXT).width;
+    if (measuredW > 0) {
+      fontSize = Math.max(28, Math.floor((fontSize * (vw * 0.88)) / measuredW));
+    }
+
+    drawFrame(1);
+
+    // Locate the exact pixel center of the diagonal stroke inside letter 'N' (index 4 in ATTENDANCE)
+    ctx.font = `900 ${fontSize}px ${FONT_FAMILY}`;
+    const fullW = ctx.measureText(TEXT).width;
+    const startX = vw / 2 - fullW / 2;
+    const nLeft = startX + ctx.measureText('ATTE').width;
+    const nRight = startX + ctx.measureText('ATTEN').width;
+
+    cx = (nLeft + nRight) / 2;
+    cy = yPos;
+    let diagWidthCss = Math.max(12, fontSize * 0.18);
+
+    try {
+      const scanX0 = Math.max(0, Math.floor(nLeft * dpr));
+      const scanX1 = Math.min(canvas.width - 1, Math.ceil(nRight * dpr));
+      const scanY = Math.min(canvas.height - 1, Math.max(0, Math.round(yPos * dpr)));
+      const rowData = ctx.getImageData(scanX0, scanY, scanX1 - scanX0 + 1, 1).data;
+
+      const runs = [];
+      let curStart = -1;
+      for (let i = 0; i <= scanX1 - scanX0; i++) {
+        const isHole = rowData[i * 4 + 3] < 128;
+        if (isHole && curStart === -1) curStart = i;
+        if ((!isHole || i === scanX1 - scanX0) && curStart !== -1) {
+          const end = isHole ? i : i - 1;
+          runs.push({ start: curStart, end });
+          curStart = -1;
+        }
+      }
+
+      let bestRun = null;
+      if (runs.length >= 3) {
+        // Middle run on the midpoint row of 'N' is the diagonal stroke
+        bestRun = runs[Math.floor(runs.length / 2)];
+      } else if (runs.length > 0) {
+        const midIdx = (scanX1 - scanX0) / 2;
+        bestRun = runs.reduce((best, r) =>
+          Math.abs((r.start + r.end) / 2 - midIdx) < Math.abs((best.start + best.end) / 2 - midIdx) ? r : best
+        );
+      }
+
+      if (bestRun) {
+        const sx = (scanX0 + bestRun.start) / dpr;
+        const sw = (bestRun.end - bestRun.start + 1) / dpr;
+        cx = sx + sw / 2;
+        diagWidthCss = Math.max(8, sw);
+
+        const midX = Math.min(canvas.width - 1, Math.max(0, Math.round(cx * dpr)));
+        const colData = ctx.getImageData(midX, 0, 1, canvas.height).data;
+        let topY = -1, botY = -1, yCur = -1;
+        for (let y = 0; y < canvas.height; y++) {
+          const isHole = colData[y * 4 + 3] < 128;
+          if (isHole && yCur === -1) yCur = y;
+          if ((!isHole || y === canvas.height - 1) && yCur !== -1) {
+            const endY = isHole ? y : y - 1;
+            if (yCur <= scanY && scanY <= endY) {
+              topY = yCur;
+              botY = endY;
+              break;
+            }
+            yCur = -1;
+          }
+        }
+        if (topY !== -1) {
+          cy = ((topY + botY) / 2) / dpr;
+        }
+      }
+    } catch {}
+
+    maxScale = Math.max(130, Math.ceil((Math.max(vw, vh) * 2.4) / diagWidthCss));
+  }
+
+  function drawFrame(scale) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.clearRect(0, 0, vw, vh);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, vw, vh);
+
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(scale, scale);
+    ctx.translate(-cx, -cy);
+    ctx.fillStyle = '#000000';
+    ctx.font = `900 ${fontSize}px ${FONT_FAMILY}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(TEXT, vw / 2, yPos);
+    ctx.restore();
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  let closed = false;
+  let rafId = 0;
+  let holdTimer = 0;
+
+  const finish = () => {
+    if (closed) return;
+    closed = true;
+    if (rafId) cancelAnimationFrame(rafId);
+    if (holdTimer) clearTimeout(holdTimer);
+    window.removeEventListener('resize', onResize);
+    document.body.classList.remove('portal-lock');
+    canvas.remove();
+  };
+
+  const onResize = () => {
+    if (!closed && !isZooming) setupMetrics();
+  };
+
+  canvas.addEventListener('click', finish, { once: true });
+  window.addEventListener('resize', onResize);
+
+  setupMetrics();
+  canvas.style.background = 'transparent';
+
+  holdTimer = setTimeout(() => {
+    if (closed) return;
+    isZooming = true;
+    canvas.classList.add('zooming');
+    const start = performance.now();
+    const duration = 1450;
+
+    const tick = now => {
+      if (closed) return;
+      const t = Math.min(1, (now - start) / duration);
+      const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const scale = Math.pow(maxScale, ease);
+      drawFrame(scale);
+      if (t > 0.86) {
+        canvas.style.opacity = String(Math.max(0, 1 - (t - 0.86) / 0.14));
+      }
+      if (t < 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        finish();
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
+  }, 650);
+}
+
+// Wait up to 120ms for database fetch before rendering once, so the background behind ATTENDANCE never pops mid-zoom
+Promise.race([initApp(), new Promise(r => setTimeout(r, 120))]).then(() => {
+  view();
+  runPortalIntro();
+});
